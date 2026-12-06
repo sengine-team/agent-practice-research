@@ -1,0 +1,9 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://token-plan-cn.xiaomimimo.com/anthropic",
+    "ANTHROPIC_MODEL": "mimo-v2.6-pro",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "mimo-v2.6-pro",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "mimo-v2.6-pro",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "mimo-v2.6-pro"
+  }
+}

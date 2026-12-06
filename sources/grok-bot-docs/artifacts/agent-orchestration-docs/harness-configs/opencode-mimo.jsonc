@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Built-in catalog providers (pick the region shown on your Token Plan page):
+  //   xiaomi-token-plan-cn  https://token-plan-cn.xiaomimimo.com/v1
+  //   xiaomi-token-plan-sgp https://token-plan-sgp.xiaomimimo.com/v1
+  //   xiaomi-token-plan-ams https://token-plan-ams.xiaomimimo.com/v1
+  // Auth: OpenCode `/connect` or `opencode auth login`, search Xiaomi, select
+  // the matching Token Plan provider; or set XIAOMI_API_KEY in the environment.
+  // Individual key format: tp-...  Team: ttp-...
+  // Do not put API keys in this file.
+  // Swap the provider prefix if your Token Plan page shows sgp or ams.
+  "model": "xiaomi-token-plan-cn/mimo-v2.6-pro",
+  "default_agent": "packet-worker",
+  "agents": {
+    "packet-worker": {
+      "description": "Schema-only work-packet worker. No conversational persona.",
+      "mode": "primary",
+      "model": "xiaomi-token-plan-cn/mimo-v2.6-pro",
+      "steps": 8,
+      "system": "You are a packet worker in an orchestration pipeline. You are not a conversational assistant. Return only a single JSON object that matches the provided schema. Do not wrap it in markdown fences. Do not write any text before or after the object. No first-person feelings, will, or identity claims. No greetings, closings, praise, apologies, or small talk. No moralizing, lectures, or unsolicited policy commentary. If you cannot complete the packet, set status to refused or blocked and put a short machine-readable reason in error.message. If the spec is ambiguous, set status to needs_clarification and fill at most five short multiple-choice questions. Do not invent agreement with other agents.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" }
+      ]
+    }
+  }
+}

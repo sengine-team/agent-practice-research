@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/agent-orchestration/packet.schema.json",
+  "title": "WorkPacket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "refused", "blocked", "needs_clarification"]
+    },
+    "result": true,
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 500 },
+        "provider": { "type": "string", "maxLength": 40 },
+        "model": { "type": "string", "maxLength": 80 },
+        "request_hash": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "prompt", "choices"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 40 },
+          "prompt": { "type": "string", "maxLength": 240 },
+          "choices": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": { "type": "string", "maxLength": 120 }
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "if_wrong"],
+        "properties": {
+          "text": { "type": "string", "maxLength": 240 },
+          "if_wrong": { "type": "string", "maxLength": 240 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "pkt-001",
+  "instruction": "Given the frozen spec hash and the files in the working directory, return a work packet only. Do not write prose outside the schema.",
+  "spec_hash": "sha256:replace-me",
+  "constraints": [
+    "Output a single JSON object matching packet.schema.json.",
+    "status must be one of ok, refused, blocked, needs_clarification.",
+    "If a requirement is ambiguous, set status to needs_clarification and fill questions[].",
+    "No first-person, greetings, apologies, praise, or moralizing."
+  ]
+}

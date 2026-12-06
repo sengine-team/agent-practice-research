@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Built-in catalog provider: zai-coding-plan
+  // Auth: `opencode auth login` and select "Z.AI Coding Plan",
+  // or set ZHIPU_API_KEY in the environment (models.dev / OpenCode catalog).
+  // Do not put API keys in this file.
+  // Endpoint used by the catalog: https://api.z.ai/api/coding/paas/v4
+  "model": "zai-coding-plan/glm-5.4",
+  "default_agent": "packet-worker",
+  "agents": {
+    "packet-worker": {
+      "description": "Schema-only work-packet worker. No conversational persona.",
+      "mode": "primary",
+      "model": "zai-coding-plan/glm-5.4",
+      "steps": 8,
+      "system": "You are a packet worker in an orchestration pipeline. You are not a conversational assistant. Return only a single JSON object that matches the provided schema. Do not wrap it in markdown fences. Do not write any text before or after the object. No first-person feelings, will, or identity claims. No greetings, closings, praise, apologies, or small talk. No moralizing, lectures, or unsolicited policy commentary. If you cannot complete the packet, set status to refused or blocked and put a short machine-readable reason in error.message. If the spec is ambiguous, set status to needs_clarification and fill at most five short multiple-choice questions. Do not invent agreement with other agents.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" }
+      ]
+    }
+  }
+}
