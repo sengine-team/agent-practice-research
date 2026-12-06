@@ -1,0 +1,84 @@
+#!/bin/sh
+# Check that the archived research sources are intact and indexed.
+#   1. Every row of inventory.tsv has exactly three tab-separated fields, a
+#      lowercase 64-hex SHA-256, and names a file under sources/ that matches it.
+#   2. No path appears twice, and every tracked file under sources/ has a row.
+#   3. Every inline relative link `](path)` in README.md points at a file that
+#      exists. Titles, %-escapes, reference-style links and HTML are not parsed.
+# File names may not contain newlines. Exits 1 and lists each problem when any
+# check fails.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+listed=$(mktemp)
+tracked=$(mktemp)
+problems=$(mktemp)
+trap 'rm -f "$listed" "$tracked" "$problems"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+tab=$(printf '\t')
+cr=$(printf '\r')
+
+for required in inventory.tsv README.md; do
+	[ -r "$required" ] || {
+		printf 'unreadable: %s\n' "$required" >&2
+		exit 1
+	}
+done
+[ "$(head -n 1 inventory.tsv | tr -d "$cr")" = "archive${tab}member${tab}sha256" ] ||
+	printf 'inventory.tsv header is not: archive, member, sha256\n' >>"$problems"
+
+{
+	tail -n +2 inventory.tsv
+	echo
+} | while IFS= read -r row; do
+	row=${row%"$cr"}
+	[ -n "$row" ] || continue
+	if [ "$(printf '%s' "$row" | tr -cd '\t' | wc -c)" -ne 2 ]; then
+		printf 'not three fields: %s\n' "$row"
+		continue
+	fi
+	archive=${row%%"$tab"*}
+	rest=${row#*"$tab"}
+	member=${rest%%"$tab"*}
+	sha=${rest#*"$tab"}
+	if [ -z "$archive" ] || [ -z "$member" ]; then
+		printf 'empty field: %s\n' "$row"
+		continue
+	fi
+	expr "$sha" : '[0-9a-f]\{64\}$' >/dev/null || {
+		printf 'bad sha256 in row: %s\n' "$row"
+		continue
+	}
+	path="sources/${archive%.zip}/$member"
+	printf '%s\n' "$path" >>"$listed"
+	if [ ! -f "$path" ]; then
+		printf 'missing: %s\n' "$path"
+		continue
+	fi
+	actual=$(sha256sum <"$path") || {
+		printf 'unreadable: %s\n' "$path"
+		continue
+	}
+	[ "${actual%% *}" = "$sha" ] || printf 'hash mismatch: %s\n' "$path"
+done >>"$problems"
+
+git -c core.quotePath=false ls-files sources >"$tracked"
+sort -o "$listed" "$listed"
+sort -o "$tracked" "$tracked"
+{
+	uniq -d "$listed" | sed 's/^/listed twice: /'
+	sort -u "$listed" | comm -13 - "$tracked" | sed 's/^/not in inventory: /'
+} >>"$problems"
+
+grep -o '](\([^)#]*\))' README.md | sed 's/^](//; s/)$//' | grep -iv '^[a-z][a-z0-9+.-]*:' |
+	while IFS= read -r target; do
+		[ -e "$target" ] || printf 'broken README link: %s\n' "$target"
+	done >>"$problems"
+
+if [ -s "$problems" ]; then
+	cat "$problems" >&2
+	exit 1
+fi
+printf 'sources ok: %s files match inventory.tsv\n' "$(wc -l <"$listed" | tr -d ' ')"

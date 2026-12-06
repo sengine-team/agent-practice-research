@@ -1,0 +1,52 @@
+{
+  "graph_rule": 1,
+  "sections": {
+    "arch-dead-shim": {},
+    "arch-middle-man": {},
+    "arch-passthrough": {},
+    "arch-repeated-literal": {},
+    "arch-shim": {},
+    "arch-single-impl": {},
+    "arch-version-pair": {},
+    "boundary-edges": {},
+    "clones": {},
+    "edges": {},
+    "exceptions": {},
+    "fork-or-upstream": {},
+    "functions": {},
+    "module-capability": {},
+    "module-cluster": {
+      "scripts::clusters": {
+        "value": 0
+      }
+    },
+    "module-consumer": {},
+    "module-prefixes": {},
+    "module-surface": {},
+    "reimplementation": {},
+    "smell-async": {},
+    "smell-changelog-comment": {},
+    "smell-cognitive-complexity": {},
+    "smell-commented-out-code": {},
+    "smell-complex-boolean": {},
+    "smell-deep-nesting": {},
+    "smell-doc-signature-mismatch": {},
+    "smell-file-complexity": {},
+    "smell-furb": {},
+    "smell-hedging-comment": {},
+    "smell-narrating-comment": {},
+    "smell-numbered-name": {},
+    "smell-or-true": {},
+    "smell-perf": {},
+    "smell-placeholder": {},
+    "smell-skipped-test": {},
+    "smell-suppression": {},
+    "smell-swallowed-exception": {},
+    "smell-test-without-assertion": {},
+    "smell-todo-without-owner": {},
+    "smell-too-many-parameters": {},
+    "smell-too-many-returns": {},
+    "smell-vague-name": {}
+  },
+  "version": 1
+}

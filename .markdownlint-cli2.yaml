@@ -1,0 +1,7 @@
+# Prose here keeps one paragraph per line, so line length does not apply.
+# sources/ holds archived research kept byte for byte, so it is never linted.
+config:
+  MD013: false
+ignores:
+  - "sources/**"
+  - ".scratch/**"
