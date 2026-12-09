@@ -1,3 +1,9 @@
+---
+kind: process
+status: active
+last_verified: 2026-12-09
+---
+
 # Grok research index
 
 ## Start here for requirements collection

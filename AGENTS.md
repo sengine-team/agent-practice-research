@@ -1,3 +1,9 @@
+---
+kind: process
+status: active
+last_verified: 2026-12-09
+---
+
 # Agent Practice Research
 
 This repo archives research reports written by Grok, unchanged, and indexes them by topic. [The README](README.md) is the index. Agents read it to find research on requirements, agent orchestration, solo shipping and image pipelines.
@@ -21,7 +27,7 @@ Run `just check` before committing. `just ci` runs the same checks.
 
 - `just verify` checks every SHA-256 in `inventory.tsv`, finds tracked source files missing from it, and checks README links.
 - `just lint` lints this repo's own Markdown and shell scripts. It skips `sources/`.
-- `just docs` checks the Agent Practice Docs graph.
+- `just docs` checks the Agent Practice Docs graph; see [AGENT-PRACTICE-DOCS.md](AGENT-PRACTICE-DOCS.md) for indexing and lifecycle rules.
 - `just agent-practice-sprawl` checks growth against `agent-practice-sprawl.toml`. Sprawl treats `sources/` as vendored, so archived code there is not measured.
 
 Run `mise install` to get the tools `mise.toml` pins: `just`, `markdownlint-cli2`, `shellcheck` and `shfmt`. `agent-practice-docs` and `agent-practice-sprawl` are not pinned there. They come with the Agent Practice Docs and Agent Practice Sprawl plugins and must already be on PATH.
