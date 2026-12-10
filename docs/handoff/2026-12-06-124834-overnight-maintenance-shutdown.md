@@ -57,8 +57,10 @@ The `main` branch at `369a85b`, plus this handoff commit, has a clean tree. No u
 
 ## Resume steps
 
+As checked on 2026-12-10, the local `origin/master` tracking ref already contains this handoff. The integration branch is `master`. Keep the approval step below for any further push.
+
 1. Get the owner's decision on pushing archives that give their full name to the private team repo.
-2. If approved, run `git push -u origin main`, then confirm that `git ls-remote origin` shows the local `HEAD`.
+2. If approved, run `git push -u origin master`, then compare `git ls-remote origin refs/heads/master` with `git rev-parse master`.
 3. If not approved, choose another home for the archive with the owner. Do not rewrite `sources/`.
 
 ## Setup & warnings
