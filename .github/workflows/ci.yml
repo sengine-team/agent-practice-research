@@ -1,0 +1,87 @@
+---
+name: ci
+
+# just ci also runs agent-practice-docs and agent-practice-sprawl. Those tools
+# come from local plugins and are not on GitHub-hosted runners. This workflow
+# checks the parts that validate docs, links, and archive structure on every OS.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  check:
+    name: docs, links, and structure (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Keep Unix line endings on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned tools
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          cache: false
+
+      - name: Check required repository files
+        run: |
+          set -eu
+          missing=0
+          for required in AGENTS.md AGENT-PRACTICE-DOCS.md README.md inventory.tsv justfile mise.toml scripts/verify-sources; do
+            if [ ! -f "$required" ]; then
+              printf 'missing required file: %s\n' "$required" >&2
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ]
+
+      - name: Check archive inventory and README links
+        run: |
+          set -eu
+          if ! command -v sha256sum >/dev/null 2>&1; then
+            bindir="${RUNNER_TEMP}/bin"
+            mkdir -p "$bindir"
+            cat >"${bindir}/sha256sum" <<'EOF'
+          #!/bin/sh
+          set -eu
+          if command -v python3 >/dev/null 2>&1; then
+            py=python3
+          elif command -v python >/dev/null 2>&1; then
+            py=python
+          else
+            printf '%s\n' 'sha256sum and python are both missing' >&2
+            exit 1
+          fi
+          if [ "$#" -eq 0 ]; then
+            "$py" -c 'import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()+"  -")'
+          else
+            "$py" -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest()+"  "+sys.argv[1])' "$1"
+          fi
+          EOF
+            chmod +x "${bindir}/sha256sum"
+            export PATH="${bindir}:${PATH}"
+          fi
+          just verify
+
+      - name: Lint repository Markdown and the verify script
+        run: just lint
