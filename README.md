@@ -71,3 +71,5 @@ last_verified: 2026-12-09
 ## Archive inventory
 
 [All 48 source files, original archive paths and SHA-256 hashes](inventory.tsv). The ten solo-founder chapters also appear in the Grok archive. Both copies are preserved.
+
+[Research archive walkthroughs](docs/features/README.md)
