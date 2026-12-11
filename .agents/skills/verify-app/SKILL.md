@@ -25,12 +25,24 @@ git clone --quiet --local "$root" "$scratch/archive"
 
 ## Doctor
 
-Check the commands and fixtures. The dry run confirms the docs CLI supports feature documents.
+Check the commands, the inventory, and the three walkthrough files.
+
+The dry run `agent-practice-docs new feature probe --dry-run` asks whether this CLI can scaffold a feature document. If it can, doctor stops there. If it rejects `feature`, the error must say `unknown kind 'feature'`, and `agent-practice-docs check --strict` must still pass. The CLI on this machine scaffolds decision, issue, plan, research, runbook, and spec. It drops `Kind: feature` from the graph, and the Agent Index in each walkthrough keeps the feature name.
 
 ```bash
 for tool in git just awk sed rg sha256sum agent-practice-docs; do command -v "$tool"; done
 test -r README.md && test -r inventory.tsv
-agent-practice-docs new feature probe --dry-run >/dev/null
+for feature in docs/features/browse-topics.md docs/features/trace-source.md docs/features/verify-archive.md; do
+  test -r "$feature"
+done
+probe=$(mktemp)
+if agent-practice-docs new feature probe --dry-run >"$probe" 2>&1; then
+  rm -f "$probe"
+else
+  rg -q "unknown kind 'feature'" "$probe"
+  rm -f "$probe"
+  agent-practice-docs check --strict
+fi
 ```
 
 ## Drive
