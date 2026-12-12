@@ -16,8 +16,8 @@ max_unpushed_commits = 30
 [[module]]
 name = "tests"
 paths = ["tests/**"]
-budget_lines = 0
-reason = "Set by agent-practice-sprawl init 2026-12-06: current size plus 15%. Owner to review."
+budget_lines = 450
+reason = "ap:ovr approved 2026-12-12: raise tests budget to about 450 lines for the new unit tests."
 
 [[module]]
 name = "unassigned"
@@ -28,8 +28,8 @@ reason = "Set by agent-practice-sprawl init 2026-12-06: current size plus 15%. O
 [[module]]
 name = "scripts"
 paths = ["scripts/*"]
-budget_lines = 100
-reason = "Set 2026-12-06: verify-sources is 84 lines; budget is that plus about 15%, rounded up. Owner to review."
+budget_lines = 900
+reason = "ap:ovr approved 2026-12-12: raise scripts budget to about 900 lines for check_links.py and pilot_harness.py."
 owns = "Checking that sources/ matches inventory.tsv and that README links resolve."
 capabilities = ["subprocess"]
 consumers = []
