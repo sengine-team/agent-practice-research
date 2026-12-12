@@ -2,3 +2,6 @@
 /.agent-practice-docs/
 /.agent-practice-sprawl/cache/
 /writing-sessions/
+__pycache__/
+*.pyc
+.complexipy_cache/

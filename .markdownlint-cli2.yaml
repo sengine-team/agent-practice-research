@@ -5,3 +5,4 @@ config:
 ignores:
   - "sources/**"
   - ".scratch/**"
+  - ".complexipy_cache/**"
